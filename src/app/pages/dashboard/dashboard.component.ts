@@ -22,7 +22,8 @@ this.router.navigate(['/manageexpenses']);
 
 expenseSplit()
 {
-this.router.navigate(['/split']);
+  alert("This feature is under development. Please check back later.");
+// this.router.navigate(['/split']);
 }
 
 
