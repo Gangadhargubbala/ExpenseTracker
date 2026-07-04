@@ -1,0 +1,244 @@
+/* ==========================================================
+   Global Reset
+========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+/* ==========================================================
+   Layout
+========================================================== */
+.container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #3b82f6
+  );
+}
+
+.left-panel,
+.right-panel {
+  flex: 1;
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5rem);
+  color: white;
+}
+
+.left-panel h1 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  margin-bottom: 20px;
+}
+
+.left-panel p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.right-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* ==========================================================
+   Form
+========================================================== */
+.form-container {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .2);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================
+   Tabs
+========================================================== */
+.tabs {
+  display: flex;
+  margin-bottom: 30px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #e2e8f0;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* ==========================================================
+   Form Controls
+========================================================== */
+input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.submit-btn:hover {
+  opacity: .9;
+}
+
+/* ==========================================================
+   Responsive - Mobile (320px - 480px)
+========================================================== */
+@media (max-width: 480px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    display: none;
+  }
+
+  .right-panel {
+    width: 100%;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+
+  .tabs button,
+  input,
+  .submit-btn {
+    min-height: 48px;
+  }
+}
+
+/* ==========================================================
+   Responsive - Large Mobile (481px - 767px)
+========================================================== */
+@media (min-width: 481px) and (max-width: 767px) {
+  .left-panel {
+    display: none;
+  }
+
+  .right-panel {
+    width: 100%;
+    padding: 2rem;
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+/* ==========================================================
+   Responsive - Tablet (768px - 1023px)
+========================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .left-panel {
+    display: none;
+  }
+
+  .right-panel {
+    width: 100%;
+    padding: 2rem;
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 420px;
+  }
+}
+
+/* ==========================================================
+   Responsive - Laptop (1024px - 1439px)
+========================================================== */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .container {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================
+   Responsive - Desktop (1440px - 1919px)
+========================================================== */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================
+   Responsive - Large Desktop (1920px+)
+========================================================== */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+
+  .form-container {
+    max-width: 460px;
+  }
+}
+
+/* ==========================================================
+   Responsive - Ultra Wide / 4K / TV (2560px+)
+========================================================== */
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+
+  .left-panel {
+    padding: 8rem;
+  }
+
+  .form-container {
+    max-width: 520px;
+  }
+}

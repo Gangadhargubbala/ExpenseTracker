@@ -1,0 +1,96 @@
+<div class="manage-container">
+
+    <!-- <div class="page-header">
+        <h1>Expense Management</h1>
+        <p>Manage your accounts and transactions</p>
+    </div> -->
+
+    <div class="dashboard-content">
+
+        <!-- Left Side -->
+        <div class="left-panel">
+
+            <div class="action-cards">
+
+                <div class="action-card" (click)="addAccount()">
+                    <div class="icon">💳</div>
+
+                    <h2>Add Account</h2>
+
+                    <p>Add Savings Account or Credit Card</p>
+                </div>
+
+                <div class="action-card" (click)="addTransaction()">
+                    <div class="icon">💰</div>
+
+                    <h2>Add Transaction</h2>
+
+                    <p>Record income and expenses</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="chart-card">
+
+            <!-- Header -->
+            <div class="chart-header">
+
+                <button class="month-btn" (click)="previousMonth()">
+                    ◀
+                </button>
+
+                <div class="chart-title">
+                    <h2>Expense Overview</h2>
+                    <p>{{ currentMonth }}</p>
+                </div>
+
+                <button class="month-btn" (click)="nextMonth()">
+                    ▶
+                </button>
+
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-container">
+                <canvas id="expenseChart"></canvas>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        💳
+                    </div>
+
+                    <div>
+                        <span>Total Expense</span>
+                        <strong>₹ {{ totalExpense}}</strong>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        📊
+                    </div>
+
+                    <div>
+                        <span>This Month</span>
+                        <strong>{{ transactionCount }} Transactions</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,123 @@
+<div class="account-container">
+
+
+  <div class="account-card">
+
+    <h2>Add Account</h2>
+
+    <input type="text" placeholder="Account Name" [(ngModel)]="accountName">
+    <div class="error" *ngIf="submitted && !accountName">
+      Account Name is required
+    </div>
+
+    <select [(ngModel)]="bankName" class="form-control">
+      <option value="">Select Bank</option>
+      <option *ngFor="let bank of banks" [value]="bank.name">
+        {{ bank.name }}
+      </option>
+    </select>
+    <div class="error" *ngIf="submitted && !bankName">
+      Bank Name is required
+    </div>
+
+    <select [(ngModel)]="accountType" (change)="onAccountTypeChange()">
+      <option value="">Select Account Type</option>
+      <option value="Savings">Savings Account</option>
+      <option value="Credit Card">Credit Card</option>
+    </select>
+
+    <div class="error" *ngIf="submitted && !accountType">
+      Please select Account Type
+    </div>
+
+
+
+    <input type="number" [(ngModel)]="amount"
+      placeholder="{{ accountType === 'Savings' ? 'Enter Account Balance' : 'Enter Credit Limit' }}">
+    <div *ngIf="accountType === 'Credit Card'">
+      <input type="number" [(ngModel)]="utilizedCredit" placeholder="Available Credit">
+    </div>
+    <div class="error" *ngIf="submitted && amount <= 0">
+      Enter valid {{ accountType === 'Savings' ? 'Balance' : 'Credit Limit' }}
+    </div>
+
+
+
+    <button (click)="saveAccount()">
+      Save Account
+    </button>
+
+  </div>
+  <div class="right-section">
+    <div class="action-bar">
+      <button class="add-btn" (click)="addTransaction()">
+        Transaction
+      </button>
+    </div>
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Account Details</h2>
+      </div>
+
+      <table class="account-table">
+
+        <thead>
+
+          <tr>
+            <th>S.no</th>
+            <th>Account Name</th>
+            <th>Bank Name</th>
+            <th>Account Type</th>
+            <th>Balance</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let account of paginatedAccounts; let i=index">
+
+            <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+            <td>{{account.accountName}}</td>
+            <td>{{account.bankName}}</td>
+            <td>{{account.accountType}}</td>
+            <td>
+              {{ account.accountType === 'Savings'
+              ? (account.balance | number)
+              : (account.utilizedCredit | number) }}
+            </td>
+     
+            <td>{{account.createdAt?.toDate() | date:'dd-MM-yyyy'}}</td>
+
+            <td>
+              <button class="delete-btn" (click)="deleteAccount(account.id)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+      <div class="pagination">
+
+        <button (click)="previousPage()" [disabled]="currentPage===1">
+          Previous
+        </button>
+
+        <span>
+          Page {{currentPage}} of {{totalPages}}
+        </span>
+
+        <button (click)="nextPage()" [disabled]="currentPage===totalPages">
+          Next
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>

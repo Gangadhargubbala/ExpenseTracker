@@ -1,0 +1,89 @@
+<div class="container">
+
+  <div class="left-panel">
+    <h1>Employee Management System</h1>
+    <p>Manage employees, departments, payroll and reports efficiently.</p>
+  </div>
+
+  <div class="right-panel">
+
+    <div class="form-container">
+
+      <div class="tabs">
+        <button
+          [class.active]="isLogin"
+          (click)="isLogin = true">
+          Login
+        </button>
+
+        <button
+          [class.active]="!isLogin"
+          (click)="isLogin = false">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form *ngIf="isLogin" autocomplete="on">
+
+        <h2>Welcome Back</h2>
+
+        <input
+          type="email"
+          placeholder="Email"
+          [(ngModel)]="loginEmail"
+          name="loginEmail" autocomplete="username">
+
+        <input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="loginPassword"
+          name="loginPassword" autocomplete="current-password">
+
+        <button class="submit-btn" (click)="login()">
+          Login
+        </button>
+
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form *ngIf="!isLogin" autocomplete="off">
+
+        <h2>Create Account</h2>
+
+        <input
+          type="text"
+          placeholder="Full Name"
+          [(ngModel)]="fullName"
+          name="fullName" autocomplete="none">
+
+        <input
+          type="email"
+          placeholder="Email"
+          [(ngModel)]="signupEmail"
+          name="signupEmail" autocomplete="email">
+<input type="text" placeholder="Phone Number" [(ngModel)]="phoneNumber" name="phoneNumber" autocomplete="tel" >
+        <input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="signupPassword"
+          name="signupPassword" autocomplete="new-password">
+
+        <input
+          type="password"
+          placeholder="Confirm Password"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword" autocomplete="new-password">
+          
+
+        <button class="submit-btn" (click)="signup()">
+          Sign Up
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

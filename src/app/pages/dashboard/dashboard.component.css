@@ -1,0 +1,301 @@
+/* ==========================================================
+   Global Reset
+========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+/* ==========================================================
+   Main Container
+========================================================== */
+.next-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: calc(100vh - 130px);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  overflow-x: hidden;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #3b82f6
+  );
+}
+
+/* ==========================================================
+   Dashboard Wrapper
+========================================================== */
+.dashboard-wrapper {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+  margin: auto;
+}
+
+.dashboard-wrapper h2 {
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.dashboard-wrapper p {
+  margin-bottom: 45px;
+  color: #94a3b8;
+  font-size: 1.05rem;
+}
+
+/* ==========================================================
+   Dashboard Tiles
+========================================================== */
+.tile-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tile-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
+  cursor: pointer;
+  outline: none;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tile-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #3b82f6;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+  transform: translateY(-6px);
+}
+
+.tile-card:active {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================
+   Tile Icons
+========================================================== */
+.tile-icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.tile-icon-wrapper svg {
+  width: 28px;
+  height: 28px;
+}
+
+.tracker-icon {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+}
+
+.split-icon {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}
+
+/* ==========================================================
+   Tile Content
+========================================================== */
+.tile-title {
+  display: block;
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.tile-description {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================
+   Footer
+========================================================== */
+.dashboard-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+.dashboard-footer p {
+  color: #64748b;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.dashboard-footer p span {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   Mobile (320px - 480px)
+========================================================== */
+@media (max-width: 480px) {
+  .next-page-container {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .dashboard-wrapper {
+    width: 100%;
+    margin-top: 2rem;
+  }
+
+  .tile-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tile-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 24px 20px;
+    text-align: left;
+  }
+
+  .tile-icon-wrapper {
+    margin-right: 18px;
+    margin-bottom: 0;
+  }
+
+  .dashboard-footer {
+    position: static;
+    padding-top: 2rem;
+  }
+}
+
+/* ==========================================================
+   Large Mobile (481px - 767px)
+========================================================== */
+@media (min-width: 481px) and (max-width: 767px) {
+  .dashboard-wrapper {
+    width: 100%;
+  }
+
+  .tile-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .tile-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 28px 22px;
+    text-align: left;
+  }
+
+  .tile-icon-wrapper {
+    margin-right: 18px;
+    margin-bottom: 0;
+  }
+
+  .dashboard-footer {
+    position: static;
+    padding-top: 2rem;
+  }
+}
+
+/* ==========================================================
+   Tablet (768px - 1023px)
+========================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dashboard-wrapper {
+    max-width: 720px;
+  }
+
+  .tile-container {
+    gap: 20px;
+  }
+}
+
+/* ==========================================================
+   Laptop (1024px - 1439px)
+========================================================== */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .dashboard-wrapper {
+    max-width: 650px;
+  }
+}
+
+/* ==========================================================
+   Desktop (1440px - 1919px)
+========================================================== */
+@media (min-width: 1440px) {
+  .dashboard-wrapper {
+    max-width: 700px;
+  }
+}
+
+/* ==========================================================
+   Large Desktop (1920px+)
+========================================================== */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+
+  .dashboard-wrapper {
+    max-width: 760px;
+  }
+
+  .tile-container {
+    gap: 30px;
+  }
+}
+
+/* ==========================================================
+   Ultra-Wide / 4K / Smart TV (2560px+)
+========================================================== */
+@media (min-width: 2560px) {
+  html {
+    font-size: 18px;
+  }
+
+  .dashboard-wrapper {
+    max-width: 900px;
+  }
+
+  .tile-container {
+    gap: 36px;
+  }
+}

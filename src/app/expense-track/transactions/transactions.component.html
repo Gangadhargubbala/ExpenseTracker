@@ -1,0 +1,88 @@
+<div class="transactions-container">
+
+    <div class="page-header">
+
+        <h2>Transactions</h2>
+
+        <button class="btn-add" (click)="openPopup()">
+            + Add Transaction
+        </button>
+
+    </div>
+
+    <div class="table-card">
+
+        <table class="transaction-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>S.no</th>
+                    <th>Date</th>
+                    <th>Account</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngIf="transactions.length==0">
+
+                    <td colspan="8" class="no-data">
+
+                        No Transactions Found
+
+                    </td>
+
+                </tr>
+
+                <tr *ngFor="let transaction of paginatedAccounts; let i=index">
+
+                    <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+                    <td>{{transaction.date}}</td>
+                    <td>{{transaction.accountName}}</td>
+                    <td>{{transaction.type}}</td>
+                    <td>{{transaction.category}}</td>
+                    <td>{{transaction.amount}}</td>
+                    <td>{{transaction.description}}</td>
+
+                    <td>
+
+                        <button class="delete-btn" (click)="deleteTransaction(transaction.id)">
+                            🗑
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+        <div class="pagination">
+
+            <button (click)="previousPage()" [disabled]="currentPage===1">
+                Previous
+            </button>
+
+            <span>
+                Page {{currentPage}} of {{totalPages}}
+            </span>
+
+            <button (click)="nextPage()" [disabled]="currentPage===totalPages">
+                Next
+            </button>
+
+        </div>
+    </div>
+
+</div>
+<app-add-transaction *ngIf="showPopup" (close)="closePopup()" (save)="saveTransaction($event)">
+</app-add-transaction>
